@@ -18,6 +18,7 @@ class SteamServiceProvider extends ServiceProvider
 
             return new SteamClient($factory, $config->get('steam.api_key'));
         });
+        
         $this->app->singleton(Players::class);
     }
 }
