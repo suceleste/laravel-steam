@@ -4,6 +4,7 @@ namespace Suceleste\Steam;
 
 use Illuminate\Http\Client\Factory;
 use Illuminate\Support\ServiceProvider;
+use Suceleste\Steam\Games\Games;
 use Suceleste\Steam\Players\Players;
 
 class SteamServiceProvider extends ServiceProvider
@@ -20,5 +21,6 @@ class SteamServiceProvider extends ServiceProvider
         });
 
         $this->app->singleton(Players::class);
+        $this->app->singleton(Games::class);
     }
 }
