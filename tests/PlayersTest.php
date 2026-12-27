@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 use Suceleste\Steam\Players\Players;
 

@@ -10,7 +10,7 @@ class SteamServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__ . '/../config/steam.php', 'steam');
+        $this->mergeConfigFrom(__DIR__.'/../config/steam.php', 'steam');
 
         $this->app->singleton(SteamClient::class, function ($app) {
             $factory = $app->make(Factory::class);

@@ -1,4 +1,4 @@
-<?php  
+<?php
 
 namespace Suceleste\Steam;
 
@@ -15,9 +15,9 @@ class SteamClient
     public function get(string $path, array $params = []): array
     {
         $response = $this->http
-                        ->baseUrl('https://api.steampowered.com')
-                        ->timeout(10)
-                        ->get($path, [...$params, 'key' => $this->apiKey, 'format' => 'json']);
+            ->baseUrl('https://api.steampowered.com')
+            ->timeout(10)
+            ->get($path, [...$params, 'key' => $this->apiKey, 'format' => 'json']);
 
         if ($response->failed()) {
             throw new RuntimeException('Steam API error: '.$response->status());
@@ -26,9 +26,9 @@ class SteamClient
         $data = $response->json();
 
         if (! is_array($data)) {
-            throw new RuntimeException(' Steam APi returned invalid JSON');
+            throw new RuntimeException('Steam APi returned invalid JSON');
         }
 
-        return $data ;
+        return $data;
     }
 }
