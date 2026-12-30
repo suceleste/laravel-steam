@@ -25,7 +25,7 @@ final readonly class PlayerAchievement
             name: $game['displayName'],
             description: $game['description'],
             iconUrl: $game['icon'],
-            iconUrlGray: $game['icongray']
+            iconUrlGray: $game['icongray'],
         );
     }
 }
