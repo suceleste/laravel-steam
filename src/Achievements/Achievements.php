@@ -18,22 +18,22 @@ class Achievements
         $player = $this->client->get('ISteamUserStats/GetPlayerAchievements/v1', [
             'steamid' => $steamId,
             'appid' => $appId,
-            'l' => $lang
+            'l' => $lang,
         ]);
 
         $game = $this->client->get('ISteamUserStats/GetSchemaForGame/v2', [
             'appid' => $appId,
-            'l' => $lang
+            'l' => $lang,
         ]);
 
         $success = $player['playerstats']['success'] ?? false;
 
-        if (! $success){
+        if (! $success) {
             return null;
         }
 
         $achievements = [];
-        foreach ($player['playerstats']['achievements'] ?? [] as $ach){
+        foreach ($player['playerstats']['achievements'] ?? [] as $ach) {
             $achievements[$ach['apiname']] = $ach;
         }
 
@@ -41,8 +41,8 @@ class Achievements
             fn (array $achievement) => PlayerAchievement::fromArray($achievements[$achievement['name']] ?? [
                 'apiname' => $achievement['name'],
                 'achieved' => 0,
-                'unlocktime' => 0
-                ], $achievement),
+                'unlocktime' => 0,
+            ], $achievement),
             $game['game']['availableGameStats']['achievements'] ?? [],
         );
 

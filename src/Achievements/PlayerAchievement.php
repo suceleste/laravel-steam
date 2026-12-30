@@ -20,7 +20,7 @@ final readonly class PlayerAchievement
         return new self(
             apiName: $player['apiname'],
             achieved: $player['achieved'] ? true : false,
-            unlockedTime: $player['unlockedtime'] === 0 ? null : $player['unlocktime'],
+            unlockedTime: $player['unlocktime'] === 0 ? null : $player['unlocktime'],
 
             name: $game['displayName'],
             description: $game['description'],
