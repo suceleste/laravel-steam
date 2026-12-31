@@ -47,4 +47,19 @@ class Achievements
         );
 
     }
+
+    /**
+     * @return AchievementRarity[]
+     */
+    public function globalPercent(int $appId): array
+    {
+        $data = $this->client->get('ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2', [
+            'gameid' => $appId,
+        ]);
+
+        return array_map(
+            fn (array $ach) => AchievementRarity::fromArray($ach),
+            $data['achievementpercentages']['achievements'] ?? []
+        );
+    }
 }
