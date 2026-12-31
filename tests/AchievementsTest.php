@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Http;
+use Suceleste\Steam\Achievements\AchievementRarity;
 use Suceleste\Steam\Achievements\Achievements;
 use Suceleste\Steam\Achievements\PlayerAchievement;
 
@@ -119,4 +120,45 @@ it('returns schema achievements missing on the player side as locked', function 
         ->and($achievements[0]->name)->toBe('Fresh Start')
         ->and($achievements[0]->achieved)->toBeFalse()
         ->and($achievements[0]->unlockedTime)->toBeNull();
+});
+
+it('returns global achievement percentages', function () {
+    Http::fake([
+        '*/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2*' => Http::response([
+            'achievementpercentages' => [
+                'achievements' => [
+                    [
+                        'name' => 'WIN_BOMB_PLANT',
+                        'percent' => 42.7,
+                    ],
+                    [
+                        'name' => 'WIN_PISTOLROUNDS',
+                        'percent' => 3,
+                    ],
+                ],
+            ],
+        ]),
+    ]);
+
+    $rarities = app(Achievements::class)->globalPercent(730);
+
+    expect($rarities)->toHaveCount(2)
+        ->and($rarities[0])->toBeInstanceOf(AchievementRarity::class)
+        ->and($rarities[0]->apiName)->toBe('WIN_BOMB_PLANT')
+        ->and($rarities[0]->percent)->toBe(42.7)
+        ->and($rarities[1]->percent)->toBe(3.0);
+});
+
+it('returns an empty array when the game has no achievements', function () {
+    Http::fake([
+        '*/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2*' => Http::response([
+            'achievementpercentages' => [
+                'achievements' => [],
+            ],
+        ]),
+    ]);
+
+    $rarities = app(Achievements::class)->globalPercent(730);
+
+    expect($rarities)->toBe([]);
 });
