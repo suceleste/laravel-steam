@@ -4,6 +4,7 @@ namespace Suceleste\Steam;
 
 use Illuminate\Http\Client\Factory;
 use Illuminate\Support\ServiceProvider;
+use Suceleste\Steam\Achievements\Achievements;
 use Suceleste\Steam\Games\Games;
 use Suceleste\Steam\Players\Players;
 
@@ -20,7 +21,8 @@ class SteamServiceProvider extends ServiceProvider
             return new SteamClient($factory, $config->get('steam.api_key'));
         });
 
-        $this->app->singleton(Players::class);
+        $this->app->singleton(Achievements::class);
         $this->app->singleton(Games::class);
+        $this->app->singleton(Players::class);
     }
 }
